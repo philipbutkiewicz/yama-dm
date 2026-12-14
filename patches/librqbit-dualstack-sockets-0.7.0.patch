@@ -1,0 +1,21 @@
+--- a/src/bind_device.rs
++++ b/src/bind_device.rs
+@@ -48,14 +48,16 @@
+         }
+     }
+ 
+-    #[cfg(not(any(target_os = "macos", windows)))]
++    // Changed for yama-dm: only these have SO_BINDTODEVICE. Upstream assumed every
++    // other Unix did, which stops FreeBSD compiling.
++    #[cfg(any(target_os = "linux", target_os = "android", target_os = "fuchsia"))]
+     pub fn bind_sref(&self, sref: &socket2::Socket, _is_v6: bool) -> crate::Result<()> {
+         let name = self.name.as_bytes_with_nul();
+         sref.bind_device(Some(name))
+             .map_err(Error::BindDeviceSetDeviceError)
+     }
+ 
+-    #[cfg(windows)]
++    #[cfg(not(any(target_os = "macos", target_os = "linux", target_os = "android", target_os = "fuchsia")))]
+     pub fn bind_sref(&self, _sref: &socket2::Socket, _is_v6: bool) -> crate::Result<()> {
+         Err(Error::BindDeviceNotSupported)
+     }

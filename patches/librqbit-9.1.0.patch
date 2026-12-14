@@ -1,0 +1,11 @@
+--- a/src/session.rs
++++ b/src/session.rs
+@@ -719,6 +719,8 @@
+                     #[allow(unused_mut)]
+                     let mut b = reqwest::Client::builder();
+                     #[cfg(not(windows))]
++                    // Changed for yama-dm: reqwest has no `interface` on FreeBSD.
++                    #[cfg(not(target_os = "freebsd"))]
+                     if let Some(bd) = opts.bind_device_name.as_ref() {
+                         b = b.interface(bd);
+                     }

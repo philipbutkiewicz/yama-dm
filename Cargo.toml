@@ -1,0 +1,53 @@
+[package]
+name = "yama-dm"
+version = "0.1.0"
+edition = "2024"
+license = "BSD-3-Clause"
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "signal", "fs", "net", "io-util"] }
+tokio-util = "0.7"
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "socks"] }
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+bytes = "1"
+url = "2"
+same-file = "1"
+roxmltree = "0.21"
+sha2 = "0.11"
+sha1 = "0.11"
+md-5 = "0.11"
+anyhow = "1"
+librqbit = { version = "9.1", default-features = false, features = ["rust-tls", "disable-upload"] }
+percent-encoding = "2"
+crossterm = "0.29"
+suppaftp = { version = "13", default-features = false, features = ["tokio", "tokio-rustls-aws-lc-rs", "deprecated"] }
+russh = "0.66"
+russh-sftp = "4"
+tokio-socks = "0.5"
+futures-util = "0.3"
+tokio-rustls = "0.26"
+rustls-platform-verifier = "0.7"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Console",
+    "Win32_System_SystemInformation",
+] }
+
+[dev-dependencies]
+hyper = { version = "1", features = ["server", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+http-body-util = "0.1"
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "aws_lc_rs", "pem"] }
+tempfile = "3"
+
+[profile.release]
+lto = "thin"
