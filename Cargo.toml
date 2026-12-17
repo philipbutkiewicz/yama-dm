@@ -30,6 +30,7 @@ tokio-socks = "0.5"
 futures-util = "0.3"
 tokio-rustls = "0.26"
 rustls-platform-verifier = "0.7"
+sysinfo = { version = "0.40", default-features = false, features = ["disk"] }
 
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"

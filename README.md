@@ -51,7 +51,7 @@ yama-dm "magnet:?xt=urn:btih:..."
 | `-j`, `--max-concurrent-downloads` | 1 | 1-32 |
 | `--memory-buffer-size` | 256MiB | 1MiB-4GiB |
 | `--memory-buffer-max-count` | 4 | 1-16 |
-| `--file-allocation` | falloc | `none`, `falloc`, `zeros` |
+| `--file-allocation` | auto | `auto`, `none`, `falloc`, `zeros` |
 | `--resume` | true | Continue unfinished files |
 | `--overwrite` | false | Replace existing files |
 | `--check-certificates` | true | For HTTPS and FTPS |
@@ -68,6 +68,8 @@ yama-dm "magnet:?xt=urn:btih:..."
 | `-l`, `--log` | | Append a log to this file |
 | `-q`, `--quiet` | | Errors only |
 | `--no-logo` | | Skip the banner |
+
+`auto` makes a sparse file on SSDs and on APFS, after checking the free space, and preallocates elsewhere. APFS counts whatever the drive, because macOS zero-fills space reserved there at the first write, which stalls a large download. Many USB drives do not say whether they are SSDs.
 
 Torrents upload while downloading and stop when complete. They aren't available with a proxy set.
 

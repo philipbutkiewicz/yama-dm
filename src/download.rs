@@ -635,10 +635,12 @@ async fn transfer<S: Source>(
     let done = state.as_ref().map(|s| s.done.clone()).unwrap_or_default();
     // Nothing to lose yet, so a stopped or failed preallocation is done again.
     if (fresh || done.covered() == 0) && let Some(size) = info.size {
+        // Drops space an earlier run reserved, which APFS would zero-fill.
+        file.set_len(0).map_err(io_at(&data))?;
         let handle = file.try_clone().map_err(io_at(&data))?;
-        let (mode, shown, cancel) = (config.allocation, progress.clone(), ctx.cancel.clone());
+        let (path, mode, shown, cancel) = (data.clone(), config.allocation, progress.clone(), ctx.cancel.clone());
         let allocated = tokio::task::spawn_blocking(move || {
-            allocate(&handle, size, mode, &|done| {
+            allocate(&handle, &path, size, mode, &|done| {
                 shown.set_status(Status::Allocating(done));
                 !cancel.is_cancelled()
             })

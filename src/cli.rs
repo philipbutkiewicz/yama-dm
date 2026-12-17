@@ -11,6 +11,7 @@ use url::Url;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, ValueEnum)]
 pub enum FileAllocation {
+    Auto,
     None,
     Falloc,
     Zeros,
@@ -92,7 +93,7 @@ struct Args {
     /// Number of memory buffers (1-16)
     #[arg(long, default_value_t = 4, value_parser = clap::value_parser!(u64).range(1..=16))]
     memory_buffer_max_count: u64,
-    #[arg(long, value_enum, default_value_t = FileAllocation::Falloc)]
+    #[arg(long, value_enum, default_value_t = FileAllocation::Auto)]
     file_allocation: FileAllocation,
     /// Continue unfinished files [default: true]
     #[arg(long, action = ArgAction::Set)]
@@ -340,7 +341,7 @@ mod tests {
     fn defaults() {
         let c = cfg(&["http://h/f"]).unwrap();
         assert_eq!((c.split, c.per_server, c.jobs, c.buffer_size, c.buffer_count), (8, 32, 1, 256 << 20, 4));
-        assert!(matches!((c.allocation, c.existing), (FileAllocation::Falloc, ExistingMode::Resume)));
+        assert!(matches!((c.allocation, c.existing), (FileAllocation::Auto, ExistingMode::Resume)));
         assert!(c.check_certificates);
         assert_eq!((c.max_tries, c.timeout.as_secs()), (5, 30));
     }

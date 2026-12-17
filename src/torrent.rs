@@ -209,7 +209,7 @@ impl TorrentStorage for Storage {
             if open.handle.metadata()?.len() > length {
                 open.handle.set_len(length)?;
             } else {
-                allocate(&open.handle, length, self.0.config.allocation, &|_| true)?;
+                allocate(&open.handle, &self.part(file_id)?.target, length, self.0.config.allocation, &|_| true)?;
             }
         }
         Ok(())
